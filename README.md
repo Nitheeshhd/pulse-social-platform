@@ -2,6 +2,10 @@
 
 A full-stack dark-theme social media platform with choreographed motion, three-column modern feed architecture, user profiles, posts & comments, and a live like/reaction & follow system.
 
+## Live Demo
+
+[https://pulse-social-platform-io0x.onrender.com/](https://pulse-social-platform-io0x.onrender.com/)
+
 ## Tech Stack
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES Modules)
 - **Backend**: Node.js + Express.js
