@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULSE — Dark Social Feed & Community</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="topbar-host"></div>
+
+  <main class="dashboard-shell">
+    <!-- Left Rail: User Profile & Navigation -->
+    <aside class="left-rail" id="left-rail">
+      <section class="surface-card profile-mini-card" id="left-profile-card"></section>
+
+      <nav class="surface-card nav-rail" aria-label="Primary">
+        <button type="button" class="rail-link active" data-view="feed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+          <span>News Feed</span>
+        </button>
+        <button type="button" class="rail-link" data-view="network">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>People &amp; Follow</span>
+          <span class="rail-badge" id="rail-people-count">6</span>
+        </button>
+        <button type="button" class="rail-link" data-view="saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Saved Bookmarks</span>
+        </button>
+        <a href="/profile.html" class="rail-link" id="rail-my-profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>My Profile</span>
+        </a>
+        <a href="/auth.html" class="rail-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          <span id="rail-auth-text">Switch Account / Sign In</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Center Column: Stories Strip, Feeds, Composer & Network -->
+    <section class="center-col">
+      <!-- Instagram-Style Stories Ring Strip -->
+      <section class="surface-card ig-stories-strip reveal" id="ig-stories-strip" aria-label="Stories"></section>
+
+      <div class="feed-header-bar">
+        <div>
+          <h1 class="feed-heading" id="center-heading">Feeds</h1>
+          <div id="active-filter-chip" style="font-size:12px;color:var(--accent-cyan);margin-top:2px;"></div>
+        </div>
+        <div class="segmented-tabs" id="feed-tabs">
+          <button type="button" class="seg-tab active" data-tab="recents">Recents</button>
+          <button type="button" class="seg-tab" data-tab="friends">Following</button>
+          <button type="button" class="seg-tab" data-tab="popular">Popular</button>
+        </div>
+      </div>
+
+      <!-- Post Composer -->
+      <section class="surface-card composer-card reveal" id="composer-section">
+        <form id="post-composer-form">
+          <div class="composer-top">
+            <div class="post-avatar" id="composer-avatar" style="background:linear-gradient(135deg,#7C5CFF,#38BDF8)">✦</div>
+            <textarea class="composer-textarea" id="composer-text" placeholder="Share something inspiring with the community..."></textarea>
+          </div>
+
+          <div class="media-picker-tray" id="media-picker-tray">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text-secondary);">
+              <span>Choose a dark studio photo or paste an image URL</span>
+              <button type="button" class="tool-chip" style="height:26px;" id="clear-media-btn">Clear</button>
+            </div>
+            <input type="url" id="custom-media-url" placeholder="https://... (optional custom image URL)" style="width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);padding:8px 12px;font-size:12.5px;" />
+            <div class="preset-thumb-grid">
+              <button type="button" class="preset-thumb" data-preset="/images/mountain.jpg"><img src="/images/mountain.jpg" alt="Alpine dusk" /></button>
+              <button type="button" class="preset-thumb" data-preset="/images/workspace.jpg"><img src="/images/workspace.jpg" alt="Night desk" /></button>
+              <button type="button" class="preset-thumb" data-preset="/images/headphones.jpg"><img src="/images/headphones.jpg" alt="Obsidian audio" /></button>
+              <button type="button" class="preset-thumb" data-preset="/images/coffee.jpg"><img src="/images/coffee.jpg" alt="Matcha latte" /></button>
+            </div>
+          </div>
+
+          <div class="composer-actions">
+            <div class="composer-tools">
+              <button type="button" class="tool-chip" id="toggle-media-btn">🖼 Photo</button>
+              <select id="composer-topic" class="tool-chip" style="padding:0 12px;">
+                <option value="UI/UX"># UI/UX</option>
+                <option value="Tech"># Tech</option>
+                <option value="Hiking"># Hiking</option>
+                <option value="Coffee & Lifestyle"># Coffee &amp; Lifestyle</option>
+                <option value="Music"># Music</option>
+              </select>
+              <select id="composer-visibility" class="tool-chip" style="padding:0 12px;">
+                <option value="Public">🌐 Public</option>
+                <option value="Friends">👥 Friends</option>
+              </select>
+            </div>
+            <button type="submit" class="pill-btn primary" id="composer-submit-btn">Send Post →</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Feed Stream / Network List -->
+      <div id="feed-stream" style="display:flex;flex-direction:column;gap:16px;"></div>
+    </section>
+
+    <!-- Right Rail: Stories, Follow Suggestions & Topic Recommendations -->
+    <aside class="right-rail">
+      <section class="surface-card rail-card">
+        <div class="rail-title-row">
+          <h3>Stories</h3>
+          <span style="font-size:11.5px;color:var(--text-muted);">Tap to view</span>
+        </div>
+        <div class="stories-grid" id="stories-grid"></div>
+      </section>
+
+      <section class="surface-card rail-card">
+        <div class="rail-title-row">
+          <h3>Suggestions</h3>
+          <button type="button" id="see-all-people-btn" style="background:none;border:none;color:var(--accent-violet);font-size:12px;font-weight:700;cursor:pointer;">See all</button>
+        </div>
+        <div class="suggestion-list" id="suggestions-list"></div>
+      </section>
+
+      <section class="surface-card rail-card">
+        <div class="rail-title-row">
+          <h3>Recommendations</h3>
+          <button type="button" id="clear-topic-btn" style="background:none;border:none;color:var(--text-muted);font-size:11.5px;cursor:pointer;">All</button>
+        </div>
+        <div class="topic-bubbles" id="topic-bubbles"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Animated Story Lightbox Modal -->
+  <div class="modal-overlay" id="story-modal">
+    <div class="modal-card story-viewer-card" id="story-modal-body"></div>
+  </div>
+
+  <script type="module" src="/js/feed.js"></script>
+</body>
+</html>
